@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3901FB29308CF077008DD64D /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 3901FB28308CF077008DD64D /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		39B24796307C9F1100837CE2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +28,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		3901FB28308CF077008DD64D /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		39B24788307C9F0F00837CE2 /* swift_seminarApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = swift_seminarApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		39B24795307C9F1100837CE2 /* swift_seminarAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = swift_seminarAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		39B2479F307C9F1100837CE2 /* swift_seminarAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = swift_seminarAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -75,6 +80,7 @@
 		39B2477F307C9F0F00837CE2 = {
 			isa = PBXGroup;
 			children = (
+				3901FB28308CF077008DD64D /* .gitignore */,
 				39B2478A307C9F0F00837CE2 /* swift_seminarApp */,
 				39B24798307C9F1100837CE2 /* swift_seminarAppTests */,
 				39B247A2307C9F1100837CE2 /* swift_seminarAppUITests */,
@@ -212,6 +218,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3901FB29308CF077008DD64D /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
