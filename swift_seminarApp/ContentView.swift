@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import PhotosUI
 
 
 //画像を表示する共通コンポーネント
@@ -35,11 +36,16 @@ struct ImageGridView:View{
             }
         }
     }
-    
 }
 
 //
 struct ContentView: View {
+    @State private var openTab = 0
+    @State private var showPhotoPicker = false
+    @State private var isShowingCamera = false
+    @State private var photoPickerItem: PhotosPickerItem?
+    
+    
     let dummyItems = [
         "rose","my_wallpaper_app_asset01","IMG_2255_Original 2","AJISAI","IMG_2255_Original 3"
     ]
@@ -49,15 +55,42 @@ struct ContentView: View {
     ]
     
     var body: some View {
-        TabView{
-            Tab("ホーム",systemImage: "house"){
-                ImageGridView(imageNames: dummyItems,title:"新しい壁紙")
+        ZStack(alignment:.bottomTrailing){
+            TabView(selection: $openTab){
+                Tab("ホーム",systemImage: "house",value: 0){
+                    ImageGridView(imageNames: dummyItems,title:"新しい壁紙")
+                }
+                Tab("お気に入り", systemImage: "heart.fill",value: 1){
+                    ImageGridView(imageNames: favaliteItems,title: "お気に入りの壁紙")
+                }
             }
-            Tab("お気に入り",systemImage: "heart.fill"){
-                ImageGridView(imageNames: favaliteItems,title: "お気に入りの壁紙")
+            
+            if(openTab == 0 ){
+                Menu{
+                    Button("写真を撮る",action: {
+                        isShowingCamera = true
+                    })
+                    Button("アルバムから選ぶ",action:{
+                        showPhotoPicker = true
+                    })
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.system(size: 24))
+                        .foregroundStyle(.white)
+                        .padding(16)
+                        .background(Color.blue)
+                        .clipShape(Circle())
+                }
+                .padding(.trailing,32)
+                .padding(.bottom,64)
+                .fullScreenCover(isPresented:$isShowingCamera){
+                    CameraView()
+                }
+                .photosPicker(isPresented:$showPhotoPicker,selection:$photoPickerItem,matching: .images)
+                
             }
+                        
         }
-        
     }
 }
 
