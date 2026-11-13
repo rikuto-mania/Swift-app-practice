@@ -11,6 +11,7 @@ import PhotosUI
 
 //画像を表示する共通コンポーネント
 struct ImageGridView:View{
+    @Binding var isShowingMenu :Bool
     let imageNames:[String]
     let title:String
     
@@ -33,6 +34,9 @@ struct ImageGridView:View{
             .padding(16)
             .navigationDestination(for: String.self){selectedItem in
                 PreviewWallPaperView(image: selectedItem)
+                    .onAppear{
+                        isShowingMenu = false
+                    }
             }
         }
     }
@@ -43,6 +47,7 @@ struct ContentView: View {
     @State private var openTab = 0
     @State private var showPhotoPicker = false
     @State private var isShowingCamera = false
+    @State private var isShowingMenu = true
     @State private var photoPickerItem: PhotosPickerItem?
     
     
@@ -58,14 +63,14 @@ struct ContentView: View {
         ZStack(alignment:.bottomTrailing){
             TabView(selection: $openTab){
                 Tab("ホーム",systemImage: "house",value: 0){
-                    ImageGridView(imageNames: dummyItems,title:"新しい壁紙")
+                    ImageGridView(isShowingMenu: $isShowingMenu,imageNames: dummyItems,title:"新しい壁紙")
                 }
                 Tab("お気に入り", systemImage: "heart.fill",value: 1){
-                    ImageGridView(imageNames: favaliteItems,title: "お気に入りの壁紙")
+                    ImageGridView(isShowingMenu: $isShowingMenu, imageNames: favaliteItems,title: "お気に入りの壁紙")
                 }
             }
             
-            if(openTab == 0 ){
+            if(openTab == 0 && isShowingMenu){
                 Menu{
                     Button("写真を撮る",action: {
                         isShowingCamera = true
