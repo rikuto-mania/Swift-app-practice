@@ -9,12 +9,12 @@ import SwiftUI
 import UIKit
 import Photos
 
-struct PreviewWallPaperView:View {
+struct PreviewWallPaperView: View {
     let image:String
       
     @State private var alertMessage = ""
     @State private var showAlert = false
-
+    
     var body: some View {
         ZStack(alignment:.bottom){
             Image(image)
@@ -26,7 +26,7 @@ struct PreviewWallPaperView:View {
             
         
             ZStack{
-                Button("保存する",action:{
+                Button("保存する",action : {
                     Task{ await saveImage()}
                 })
                 .padding(.vertical,16)
@@ -36,7 +36,7 @@ struct PreviewWallPaperView:View {
             
             HStack(){
                 Spacer()
-                Button(action: {
+                Button(action : {
                     print("いいねが押されました")
                 }){
                     Image(systemName: "heart.fill")
