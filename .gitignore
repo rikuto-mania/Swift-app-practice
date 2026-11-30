@@ -23,3 +23,5 @@ xcuserdata/
 .build/
 .swiftpm/
 EOF
+
+Secrets.xcconfig
